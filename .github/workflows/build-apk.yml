@@ -8,43 +8,41 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Set up Java
+      - name: Setup Java JDK
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Capacitor dependencies
-        run: npm install @capacitor/core @capacitor/cli @capacitor/android
+      - name: Install dependencies & Capacitor Android
+        run: |
+          npm install
+          npm install @capacitor/core @capacitor/cli @capacitor/android
 
-      - name: Prepare www folder and update webDir
+      - name: Prepare www folder and update config
         run: |
           mkdir -p www
-          cp index.html app.js style.css manifest.json service-worker.js icon.svg firebase-config.js www/ 2>/dev/null || true
+          cp -r index.html app.js style.css manifest.json service-worker.js icon.svg firebase-config.js www/ 2>/dev/null || true
           node -e '
             const fs = require("fs");
-            const file = "capacitor.config.json";
-            if (fs.existsSync(file)) {
-              const config = JSON.parse(fs.readFileSync(file, "utf8"));
+            if (fs.existsSync("capacitor.config.json")) {
+              const config = JSON.parse(fs.readFileSync("capacitor.config.json", "utf8"));
               config.webDir = "www";
-              fs.writeFileSync(file, JSON.stringify(config, null, 2));
+              fs.writeFileSync("capacitor.config.json", JSON.stringify(config, null, 2));
+              console.log("Updated capacitor.config.json webDir to www");
             }
           '
-
-      - name: Add Android platform and sync
-        run: |
-          if [ ! -d "android" ]; then
-            npx cap add android
-          fi
+          npx cap add android || true
           npx cap sync android
 
       - name: Build Debug APK
@@ -53,7 +51,7 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK artifact
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: self-future-app-debug
