@@ -1,0 +1,6 @@
+{
+  "appId": "com.selffuture.onlinework",
+  "appName": "Self Future Online Work",
+  "webDir": ".",
+  "server": {"androidScheme": "https" }
+}

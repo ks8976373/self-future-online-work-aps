@@ -1,0 +1,19 @@
+{
+  "name": "Self Future Online Work",
+  "short_name": "Self Future",
+  "description": "অনলাইনে কাজ করে নিজের ভবিষ্যৎ গড়ুন",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071d30",
+  "theme_color": "#10243b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
